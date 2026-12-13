@@ -1,4 +1,18 @@
 (()=>{'use strict';
+// maoReloadToTop: reset scroll only for a real browser reload.
+const navigationEntry=performance.getEntriesByType('navigation')[0];
+const isReload=navigationEntry?navigationEntry.type==='reload':performance.navigation?.type===1;
+if(isReload){
+  const previousRestoration=history.scrollRestoration;
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  // A section link such as #gallery would otherwise jump back to that section.
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  const resetScroll=()=>window.scrollTo({left:0,top:0,behavior:'instant'});
+  resetScroll();
+  const finishReload=()=>{resetScroll();requestAnimationFrame(()=>{resetScroll();requestAnimationFrame(()=>{resetScroll();if('scrollRestoration' in history)history.scrollRestoration=previousRestoration||'auto'})})};
+  if(document.readyState==='complete')finishReload();
+  else window.addEventListener('pageshow',finishReload,{once:true});
+}
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const store={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const profile=window.MAO_PROFILE||{fields:{},links:{}};let lang=store.get('mao-language','ja')==='en'?'en':'ja';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let motion=store.get('mao-motion',!reduced),paused=!motion;let slide=0;
