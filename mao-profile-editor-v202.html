@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/><title>Mao — Profile Editor v2.0</title><link href="images/favicon.svg" rel="icon"/><link href="lunar-v19.css" rel="stylesheet"/><style>body{margin:0;background:#0b1122;color:#e9edff;font:15px/1.8 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 16px 60px}h1{font:36px Georgia,serif;margin:12px 0}a{color:#ccd5ff}.panel{background:#172139;border:1px solid #364665;border-radius:16px;padding:20px;margin:16px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.row>label{grid-column:1/-1;font-weight:600}.row span{display:block;color:#acb7d3;font-size:12px}textarea,input{font:inherit;width:100%;box-sizing:border-box;background:#0d1528;color:#fff;border:1px solid #556582;border-radius:8px;padding:9px}textarea{min-height:62px;resize:vertical}button{margin:4px 4px 4px 0}.note{color:#b7c1da}.warning{border-left:3px solid #d4bc8b;padding-left:12px}#status{min-height:1.8em;color:#e0cfaa;white-space:pre-wrap}#preview{white-space:pre-wrap}.sticky{position:sticky;bottom:0;z-index:1;background:#0b1122f5;padding:8px;border-top:1px solid #46536e}@media(max-width:600px){.row{grid-template-columns:1fr}main{padding:14px}.panel{padding:14px}}</style></head><body class="admin"><main><a href="index.html">← サイトに戻る</a><p class="note">v2.0：お知らせを最大3件編集できます。空の見出しは公開サイトで非表示になります。活動日数は「VRChat開始日」「ショップ開設日」の日本語欄から計算します（2025年9月7日 または 2025-09-07 の形式）。</p><h1>Profile Editor</h1><p>まおのプロフィール・ショップ・次回出勤の編集</p><div class="panel warning"><strong>ローカル編集用（公開サイトの管理者認証ではありません）</strong><p>下書きはこのブラウザ内に保存されます。「公開用ファイルを書き出す」で <code>profile-data.js</code> を保存し、GitHubの自分のリポジトリで同名ファイルを上書き・Commitすると公開ページに反映されます。パスワードやトークンは入力不要です。管理画面自体をアップロードする必要はありません。</p><p>公開済みデータを再編集する場合は、現在の公開用ファイルを読み込んでください。写真・イベント内プロフィールの編集は引き続きHTMLや画像ファイルで行います。</p><label>公開用ファイルを読み込む（profile-data.js または JSON）<input accept=".js,.json,application/json,text/javascript" id="import-file" type="file"/></label></div><form id="edit"><div class="panel"><h2>プロフィール・ショップ</h2><div id="fields"></div></div><div class="panel"><h2>リンク</h2><p class="note">HTTPSのURLのみ入力できます。</p><div id="links"></div></div><div class="panel"><h2>変更内容プレビュー</h2><div id="preview"></div></div><div class="sticky"><button id="save" type="button">下書き保存</button><button type="submit">公開用ファイルを書き出す</button><button id="reset" type="button">読み込み時の内容に戻す</button><p id="status" role="status"></p></div></form></main><script>window.MAO_PROFILE = {
+  "fields": {
+    "name": {
+      "ja": "まお",
+      "en": "Mao"
+    },
+    "intro": {
+      "ja": "のんびり楽しんでるよ～",
+      "en": "Taking it easy and having fun~"
+    },
+    "birthday": {
+      "ja": "12月26日",
+      "en": "December 26"
+    },
+    "birthdayMD": {
+      "ja": "12-26",
+      "en": "12-26"
+    },
+    "start": {
+      "ja": "2025年9月7日",
+      "en": "September 7, 2025"
+    },
+    "avatars": {
+      "ja": "ルルネ・キプフェル",
+      "en": "Rurune / Kipfel"
+    },
+    "avatar1": {
+      "ja": "ルルネ",
+      "en": "Rurune"
+    },
+    "avatar2": {
+      "ja": "キプフェル",
+      "en": "Kipfel"
+    },
+    "hours": {
+      "ja": "不明",
+      "en": "No fixed hours"
+    },
+    "friend": {
+      "ja": "仲良くなってから",
+      "en": "After we get to know each other"
+    },
+    "dislike": {
+      "ja": "なんだろう",
+      "en": "Not sure yet"
+    },
+    "activity": {
+      "ja": "VRChat キャスト・BOOTHでの制作活動",
+      "en": "VRChat cast & BOOTH creator"
+    },
+    "hobby": {
+      "ja": "ゲーム、読書",
+      "en": "Gaming and reading"
+    },
+    "favorite": {
+      "ja": "ふわふわしたぬいぐるみなど",
+      "en": "Fluffy plushies and more"
+    },
+    "food": {
+      "ja": "いちご",
+      "en": "Strawberries"
+    },
+    "animal": {
+      "ja": "おうさぎさん",
+      "en": "Bunnies"
+    },
+    "color1": {
+      "ja": "ピンク色",
+      "en": "Pink"
+    },
+    "color2": {
+      "ja": "黄色",
+      "en": "Yellow"
+    },
+    "color3": {
+      "ja": "赤色",
+      "en": "Red"
+    },
+    "games": {
+      "ja": "VRChat、ほんわか系",
+      "en": "VRChat and cozy games"
+    },
+    "dullNext": {
+      "ja": "未掲載",
+      "en": "Not announced"
+    },
+    "sunsetNext": {
+      "ja": "未掲載",
+      "en": "Not announced"
+    },
+    "shopName": {
+      "ja": "capricornus🐇",
+      "en": "capricornus🐇"
+    },
+    "shopIntro": {
+      "ja": "こんなのがあったらいいなを作ってます。",
+      "en": "I make things I wish existed."
+    },
+    "shopReason": {
+      "ja": "ないなら作ろうと思って",
+      "en": "If it does not exist, I will make it."
+    },
+    "shopSince": {
+      "ja": "2026.07.04",
+      "en": "2026.07.04"
+    },
+    "message1": {
+      "ja": "お会いできる日を楽しみにしています。",
+      "en": "I look forward to meeting you."
+    },
+    "message2": {
+      "ja": "一緒に素敵な時間を過ごせますように。",
+      "en": "I hope we can share a lovely time."
+    },
+    "news1Date": {
+      "ja": "2026-12-13",
+      "en": "2026-12-13"
+    },
+    "news1Title": {
+      "ja": "ホームページ v2.0 の更新内容",
+      "en": "Website v2.0 update"
+    },
+    "news1Body": {
+      "ja": "お知らせ・制作物紹介・活動履歴を追加しました。",
+      "en": "Added news, creative projects and activity history."
+    },
+    "news2Date": {
+      "ja": "",
+      "en": ""
+    },
+    "news2Title": {
+      "ja": "",
+      "en": ""
+    },
+    "news2Body": {
+      "ja": "",
+      "en": ""
+    },
+    "news3Date": {
+      "ja": "",
+      "en": ""
+    },
+    "news3Title": {
+      "ja": "",
+      "en": ""
+    },
+    "news3Body": {
+      "ja": "",
+      "en": ""
+    },
+    "dullStart": {
+      "ja": "2026年9月3日",
+      "en": "September 3, 2026"
+    },
+    "sunsetStart": {
+      "ja": "2026年10月6日",
+      "en": "October 6, 2026"
+    }
+  },
+  "links": {
+    "x": "https://x.com/nemunekousagi",
+    "vrchat": "https://vrchat.com/home/user/usr_3924840f-10b4-42b5-ae07-b52a48d87fc1",
+    "shop": "https://capricornus.booth.pm/",
+    "shopX": "https://x.com/usabosi_shop",
+    "wishlist": "https://booth.pm/wish_list_names/pn1T653Q",
+    "owned": "https://booth.pm/wish_list_names/KqQTDY1G"
+  }
+};
+</script><script>window.MAO_FIELDS = {"name": "名前", "intro": "自己紹介", "birthday": "誕生日（表示）", "birthdayMD": "誕生日（月日 MM-DD）", "start": "VRChat開始日", "avatars": "メインアバター", "avatar1": "メインアバター1", "avatar2": "メインアバター2", "hours": "活動時間帯", "friend": "フレンド申請", "dislike": "苦手なこと", "activity": "活動", "hobby": "趣味", "favorite": "好きなもの", "food": "好きな食べ物", "animal": "好きな動物", "color1": "好きな色1", "color2": "好きな色2", "color3": "好きな色3", "games": "好きなゲーム", "dullStart": "ダウナー喫茶 活動開始日", "sunsetStart": "あの夕暮れ 活動開始日", "dullNext": "ダウナー喫茶 次回出勤", "sunsetNext": "あの夕暮れ 次回出勤", "shopName": "ショップ名", "shopIntro": "ショップ紹介", "shopReason": "制作のきっかけ", "shopSince": "ショップ開設日", "message1": "メッセージ1", "message2": "メッセージ2", "news1Date": "お知らせ1 日付（YYYY-MM-DD）", "news1Title": "お知らせ1 見出し", "news1Body": "お知らせ1 本文", "news2Date": "お知らせ2 日付（YYYY-MM-DD）", "news2Title": "お知らせ2 見出し", "news2Body": "お知らせ2 本文", "news3Date": "お知らせ3 日付（YYYY-MM-DD）", "news3Title": "お知らせ3 見出し", "news3Body": "お知らせ3 本文"};
+window.MAO_LINKS = {"x": "個人X", "vrchat": "個人VRChat", "shop": "BOOTHショップ", "shopX": "ショップX", "wishlist": "ほしいものリスト", "owned": "所持アバター一覧"};
+</script><script>(()=>{'use strict';const $=s=>document.querySelector(s), original=structuredClone(window.MAO_PROFILE),labels=window.MAO_FIELDS,linkLabels=window.MAO_LINKS;let baseline=structuredClone(original),draft=structuredClone(original);const key='mao-admin-draft-v202';function valid(d){if(!d||typeof d!=='object'||!d.fields||!d.links)throw Error('データの形式が違います。');const clean={fields:{},links:{}};for(const k of Object.keys(labels)){let v=d.fields[k]??((k.startsWith('news')||k==='dullStart'||k==='sunsetStart')?original.fields[k]:undefined);if(!v||typeof v.ja!=='string'||typeof v.en!=='string'||v.ja.length>2000||v.en.length>2000)throw Error(`${labels[k]} の形式を確認してください。`);clean.fields[k]={ja:v.ja,en:v.en}}for(const k of Object.keys(linkLabels)){const v=d.links[k];if(typeof v!=='string'||v.length>2000||new URL(v).protocol!=='https:')throw Error(`${linkLabels[k]} はHTTPSのURLにしてください。`);clean.links[k]=v}const md=clean.fields.birthdayMD.ja;if(!/^\d{2}-\d{2}$/.test(md))throw Error('誕生日（月日）は12-26のように入力してください。');const [m,day]=md.split('-').map(Number),x=new Date(Date.UTC(2001,m-1,day));if(x.getUTCMonth()!==m-1||x.getUTCDate()!==day)throw Error('誕生日（月日）を確認してください。');for(let i=1;i<=3;i++){const v=clean.fields[`news${i}Date`].ja;if(v&&(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v))throw Error(`お知らせ${i}の日付を確認してください。`)}return clean}
+try{const saved=localStorage.getItem(key);if(saved)draft=valid(JSON.parse(saved))}catch{}
+function msg(s){$('#status').textContent=s}function mk(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}function render(){const a=$('#fields'),b=$('#links');a.replaceChildren();b.replaceChildren();for(const k of Object.keys(labels)){const row=mk('div');row.className='row';row.append(mk('label',labels[k]));for(const lang of ['ja','en']){const lab=mk('div');lab.append(mk('span',lang==='ja'?'日本語':'English'));const input=mk('textarea');input.value=draft.fields[k][lang];input.dataset.field=k;input.dataset.lang=lang;input.setAttribute('aria-label',labels[k]+' '+lang);input.maxLength=2000;input.oninput=()=>{draft.fields[k][lang]=input.value;preview()};lab.append(input);row.append(lab)}a.append(row)}for(const k of Object.keys(linkLabels)){const lab=mk('label',linkLabels[k]);const input=mk('input');input.type='url';input.value=draft.links[k];input.required=true;input.oninput=()=>draft.links[k]=input.value;lab.append(input);b.append(lab)}preview()}
+function preview(){$('#preview').textContent=['日本語',draft.fields.name.ja,draft.fields.intro.ja,draft.fields.shopIntro.ja,'','English',draft.fields.name.en,draft.fields.intro.en,draft.fields.shopIntro.en].join('\n')}
+$('#save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(valid(draft)));msg('下書きを保存しました。まだ公開サイトには反映されていません。')}catch(e){msg('保存できません：'+e.message)}};$('#edit').onsubmit=e=>{e.preventDefault();try{const data=valid(draft);const code='window.MAO_PROFILE = '+JSON.stringify(data,null,2)+';\n';const url=URL.createObjectURL(new Blob([code],{type:'text/javascript;charset=utf-8'}));const a=mk('a');a.href=url;a.download='profile-data.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('profile-data.js を書き出しました。GitHubで同名ファイルを上書きし、Commitしてください。')}catch(e){msg(e.message)}};$('#reset').onclick=()=>{if(confirm('読み込み時のデータに戻しますか？')){draft=structuredClone(baseline);try{localStorage.removeItem(key)}catch{}render();msg('元の内容に戻しました。')}};$('#import-file').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>300000)throw Error('ファイルが大きすぎます。');let text=(await file.text()).trim().replace(/^window\.MAO_PROFILE\s*=\s*/,'').replace(/;\s*$/,'');draft=valid(JSON.parse(text));baseline=structuredClone(draft);render();msg('読み込みました。')}catch(err){msg('読み込めません：'+err.message)}};render()})();
+</script></body></html>
