@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/><title>Mao — Profile Editor</title><link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjMwIiBmaWxsPSIjMTAxYTM2Ii8+PHBhdGggZD0iTTcyIDE1QTQ4IDQ4IDAgMSAwIDEwOCA5MSA0NCA0NCAwIDAgMSA3MiAxNSIgZmlsbD0iI2Q3ZGZmZiIvPjxwYXRoIGQ9Ik03MiA4MVE2NCA3MCA3NiA2M1E2OSA0NCA3NSA0MFE4MyAzOSA4NiA1OVE5MCAzOCA5NyA0M1ExMDIgNDkgOTQgNjNRMTA4IDcwIDk3IDgxUTExMSA4NCAxMDggOTVRMTA0IDEwMyA4NCAxMDJRNjkgMTAyIDcyIDgxWiIgZmlsbD0iI2I5YjdlOSIgc3Ryb2tlPSIjMTAxYTM2IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI5OSIgY3k9IjkzIiByPSIzIiBmaWxsPSIjMTAxYTM2Ii8+PHBhdGggZD0iTTEwMCAxOHYxNm0tOC04aDE2TTI4IDE3djhtLTQtNGg4IiBzdHJva2U9IiNlOWQzYTMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+" rel="icon"/><style>/* Lunar Profile v1.9 */
+:root{--v19-accent:#cbd5ff}html{scroll-padding-top:138px}.v19-tools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding-top:0;padding-bottom:8px}.v19-tools button,.v19-slide-bar button,.v19-dialog button,.admin button{font:inherit;font-size:12px;cursor:pointer;color:#e7eaff;background:#19243c;border:1px solid #586582;border-radius:24px;padding:6px 12px;line-height:1.5}.v19-tools button:hover,.v19-slide-bar button:hover,.v19-dialog button:hover{background:#344360}.v19-tools button:focus-visible,.hidden-rabbit:focus-visible{outline:2px solid #f2d4a8;outline-offset:3px}.v19-count{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:22px}.v19-count strong{font-size:24px;color:#e9d3ec}.v19-count #birthday-date{font-size:12px;color:#cbd5ff}.v19-lunar{display:flex;align-items:center;gap:10px;margin-top:12px}.v19-lunar strong,.v19-lunar small{display:block}.v19-lunar small{color:#b3bfd8;font-size:12px}.v19-slide{margin:16px 0 36px!important;padding:0!important;overflow:hidden}.v19-slide-stage{position:relative;background:#0a1020;aspect-ratio:16/7;display:grid;place-items:center;overflow:hidden}.v19-slide-stage img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transition:opacity .4s}.v19-slide-text{position:absolute;bottom:0;left:0;right:0;padding:40px 22px 15px;background:linear-gradient(transparent,#080d1ee8);pointer-events:none}.v19-slide-text strong{display:block;font-size:18px}.v19-slide-bar{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px;flex-wrap:wrap}.v19-slide-bar button{font-size:16px;min-width:36px}.v19-actions{margin-top:22px;text-align:center}.hidden-rabbit{display:inline-grid;place-items:center;color:#9faad1;background:transparent;border:0;cursor:pointer;min-width:44px;min-height:44px;font-size:0;opacity:.56}.hidden-rabbit:hover,.hidden-rabbit:focus{opacity:1;filter:drop-shadow(0 0 6px #cbd5ff)}.hidden-rabbit.found{color:#e8d4a3;opacity:1}.v19-rabbit-status{font-size:12px;color:#aab5d6}.v19-dialog{width:min(92vw,460px);text-align:center;background:#111b30;color:#f1f3ff;border:1px solid #59698e;border-radius:18px;padding:24px;max-height:90vh;overflow:auto}.v19-dialog::backdrop{background:#040819ba}.v19-dialog img{display:block;margin:12px auto;max-width:100%;height:auto;border-radius:8px}.v19-dialog h2{font-size:24px}.v19-dialog .share-url{overflow-wrap:anywhere;font-size:12px}.v19-dialog .dialog-close{display:block;margin:14px auto 0}.v19-dialog .button{font-size:12px}.v19-meteors{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.v19-meteor{position:absolute;width:160px;height:2px;border-radius:100%;background:linear-gradient(90deg,transparent,#c7d6ff,#fff);box-shadow:0 0 8px #a9c8ff77;transform:rotate(-35deg);opacity:0;animation:meteor 14s infinite}.v19-meteor:nth-child(2){animation-delay:4.5s;left:43%;top:13%}.v19-meteor:nth-child(3){animation-delay:9s;left:81%;top:38%}.v19-meteor:first-child{left:70%;top:5%}@keyframes meteor{0%,75%{opacity:0;transform:translate(180px,-120px) rotate(-35deg)}77%{opacity:.85}85%{opacity:0;transform:translate(-380px,250px) rotate(-35deg)}100%{opacity:0}}.motion-off .v19-meteor{animation:none}.motion-off *{scroll-behavior:auto!important;transition:none!important}@media(prefers-reduced-motion:reduce){.v19-meteor{animation:none}.v19-slide-stage img{transition:none}}@media(max-width:680px){html{scroll-padding-top:155px}.v19-tools{justify-content:center;gap:4px;padding:4px 8px 8px}.v19-tools button{font-size:11px;padding:5px 8px}.v19-slide-stage{aspect-ratio:16/10}.v19-slide-text{padding:28px 12px 8px}.v19-slide-text strong{font-size:14px}.v19-count{gap:8px}.v19-count strong{font-size:20px}}
+</style><style>body{margin:0;background:#0b1122;color:#e9edff;font:15px/1.8 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 16px 60px}h1{font:36px Georgia,serif;margin:12px 0}a{color:#ccd5ff}.panel{background:#172139;border:1px solid #364665;border-radius:16px;padding:20px;margin:16px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.row>label{grid-column:1/-1;font-weight:600}.row span{display:block;color:#acb7d3;font-size:12px}textarea,input{font:inherit;width:100%;box-sizing:border-box;background:#0d1528;color:#fff;border:1px solid #556582;border-radius:8px;padding:9px}textarea{min-height:62px;resize:vertical}button{margin:4px 4px 4px 0}.note{color:#b7c1da}.warning{border-left:3px solid #d4bc8b;padding-left:12px}#status{min-height:1.8em;color:#e0cfaa;white-space:pre-wrap}#preview{white-space:pre-wrap}.sticky{position:sticky;bottom:0;z-index:1;background:#0b1122f5;padding:8px;border-top:1px solid #46536e}@media(max-width:600px){.row{grid-template-columns:1fr}main{padding:14px}.panel{padding:14px}}</style></head><body class="admin"><main><h1>Profile Editor</h1><p>まおのプロフィール・ショップ・次回出勤の編集</p><div class="panel warning"><strong>ローカル編集用（公開サイトの管理者認証ではありません）</strong><p>下書きはこのブラウザ内に保存されます。「公開用ファイルを書き出す」で <code>profile-data.js</code> を保存し、GitHubの自分のリポジトリで同名ファイルを上書き・Commitすると公開ページに反映されます。パスワードやトークンは入力不要です。管理画面自体をアップロードする必要はありません。</p><p>公開済みデータを再編集する場合は、現在の公開用ファイルを読み込んでください。写真・イベント内プロフィールの編集は引き続きHTMLや画像ファイルで行います。</p><label>公開用ファイルを読み込む（profile-data.js または JSON）<input accept=".js,.json,application/json,text/javascript" id="import-file" type="file"/></label></div><form id="edit"><div class="panel"><h2>プロフィール・ショップ</h2><div id="fields"></div></div><div class="panel"><h2>リンク</h2><p class="note">HTTPSのURLのみ入力できます。</p><div id="links"></div></div><div class="panel"><h2>変更内容プレビュー</h2><div id="preview"></div></div><div class="sticky"><button id="save" type="button">下書き保存</button><button type="submit">公開用ファイルを書き出す</button><button id="reset" type="button">読み込み時の内容に戻す</button><p id="status" role="status"></p></div></form></main><script>window.MAO_PROFILE = {
+  "fields": {
+    "name": {
+      "ja": "まお",
+      "en": "Mao"
+    },
+    "intro": {
+      "ja": "のんびり楽しんでるよ～",
+      "en": "Taking it easy and having fun~"
+    },
+    "birthday": {
+      "ja": "12月26日",
+      "en": "December 26"
+    },
+    "birthdayMD": {
+      "ja": "12-26",
+      "en": "12-26"
+    },
+    "start": {
+      "ja": "2026年9月7日",
+      "en": "September 7, 2026"
+    },
+    "avatars": {
+      "ja": "ルルネ・キプフェル",
+      "en": "Rurune / Kipfel"
+    },
+    "avatar1": {
+      "ja": "ルルネ",
+      "en": "Rurune"
+    },
+    "avatar2": {
+      "ja": "キプフェル",
+      "en": "Kipfel"
+    },
+    "hours": {
+      "ja": "不明",
+      "en": "No fixed hours"
+    },
+    "friend": {
+      "ja": "仲良くなってから",
+      "en": "After we get to know each other"
+    },
+    "dislike": {
+      "ja": "なんだろう",
+      "en": "Not sure yet"
+    },
+    "activity": {
+      "ja": "VRChat キャスト・BOOTHでの制作活動",
+      "en": "VRChat cast & BOOTH creator"
+    },
+    "hobby": {
+      "ja": "ゲーム、読書",
+      "en": "Gaming and reading"
+    },
+    "favorite": {
+      "ja": "ふわふわしたぬいぐるみなど",
+      "en": "Fluffy plushies and more"
+    },
+    "food": {
+      "ja": "いちご",
+      "en": "Strawberries"
+    },
+    "animal": {
+      "ja": "おうさぎさん",
+      "en": "Bunnies"
+    },
+    "color1": {
+      "ja": "ピンク色",
+      "en": "Pink"
+    },
+    "color2": {
+      "ja": "黄色",
+      "en": "Yellow"
+    },
+    "color3": {
+      "ja": "赤色",
+      "en": "Red"
+    },
+    "games": {
+      "ja": "VRChat、ほんわか系",
+      "en": "VRChat and cozy games"
+    },
+    "dullNext": {
+      "ja": "未掲載",
+      "en": "Not announced"
+    },
+    "sunsetNext": {
+      "ja": "未掲載",
+      "en": "Not announced"
+    },
+    "shopName": {
+      "ja": "capricornus🐇",
+      "en": "capricornus🐇"
+    },
+    "shopIntro": {
+      "ja": "こんなのがあったらいいなを作ってます。",
+      "en": "I make things I wish existed."
+    },
+    "shopReason": {
+      "ja": "ないなら作ろうと思って",
+      "en": "If it does not exist, I will make it."
+    },
+    "shopSince": {
+      "ja": "2026.07.04",
+      "en": "2026.07.04"
+    },
+    "message1": {
+      "ja": "お会いできる日を楽しみにしています。",
+      "en": "I look forward to meeting you."
+    },
+    "message2": {
+      "ja": "一緒に素敵な時間を過ごせますように。",
+      "en": "I hope we can share a lovely time."
+    }
+  },
+  "links": {
+    "x": "https://x.com/nemunekousagi",
+    "vrchat": "https://vrchat.com/home/user/usr_3924840f-10b4-42b5-ae07-b52a48d87fc1",
+    "shop": "https://capricornus.booth.pm/",
+    "shopX": "https://x.com/usabosi_shop",
+    "wishlist": "https://booth.pm/wish_list_names/pn1T653Q",
+    "owned": "https://booth.pm/wish_list_names/KqQTDY1G"
+  }
+};
+</script><script>window.MAO_FIELDS = {"name": "名前", "intro": "自己紹介", "birthday": "誕生日（表示）", "birthdayMD": "誕生日（月日 MM-DD）", "start": "VRChat開始日", "avatars": "メインアバター", "avatar1": "メインアバター1", "avatar2": "メインアバター2", "hours": "活動時間帯", "friend": "フレンド申請", "dislike": "苦手なこと", "activity": "活動", "hobby": "趣味", "favorite": "好きなもの", "food": "好きな食べ物", "animal": "好きな動物", "color1": "好きな色1", "color2": "好きな色2", "color3": "好きな色3", "games": "好きなゲーム", "dullNext": "ダウナー喫茶 次回出勤", "sunsetNext": "あの夕暮れ 次回出勤", "shopName": "ショップ名", "shopIntro": "ショップ紹介", "shopReason": "制作のきっかけ", "shopSince": "ショップ開設日", "message1": "メッセージ1", "message2": "メッセージ2"};
+window.MAO_LINKS = {"x": "個人X", "vrchat": "個人VRChat", "shop": "BOOTHショップ", "shopX": "ショップX", "wishlist": "ほしいものリスト", "owned": "所持アバター一覧"};</script><script>(()=>{'use strict';const $=s=>document.querySelector(s), original=structuredClone(window.MAO_PROFILE),labels=window.MAO_FIELDS,linkLabels=window.MAO_LINKS;let baseline=structuredClone(original),draft=structuredClone(original);const key='mao-admin-draft-v19';function valid(d){if(!d||typeof d!=='object'||!d.fields||!d.links)throw Error('データの形式が違います。');const clean={fields:{},links:{}};for(const k of Object.keys(labels)){let v=d.fields[k];if(!v||typeof v.ja!=='string'||typeof v.en!=='string'||v.ja.length>2000||v.en.length>2000)throw Error(`${labels[k]} の形式を確認してください。`);clean.fields[k]={ja:v.ja,en:v.en}}for(const k of Object.keys(linkLabels)){const v=d.links[k];if(typeof v!=='string'||v.length>2000||new URL(v).protocol!=='https:')throw Error(`${linkLabels[k]} はHTTPSのURLにしてください。`);clean.links[k]=v}const md=clean.fields.birthdayMD.ja;if(!/^\d{2}-\d{2}$/.test(md))throw Error('誕生日（月日）は12-26のように入力してください。');const [m,day]=md.split('-').map(Number),x=new Date(Date.UTC(2001,m-1,day));if(x.getUTCMonth()!==m-1||x.getUTCDate()!==day)throw Error('誕生日（月日）を確認してください。');return clean}
+try{const saved=localStorage.getItem(key);if(saved)draft=valid(JSON.parse(saved))}catch{}
+function msg(s){$('#status').textContent=s}function mk(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}function render(){const a=$('#fields'),b=$('#links');a.replaceChildren();b.replaceChildren();for(const k of Object.keys(labels)){const row=mk('div');row.className='row';row.append(mk('label',labels[k]));for(const lang of ['ja','en']){const lab=mk('div');lab.append(mk('span',lang==='ja'?'日本語':'English'));const input=mk('textarea');input.value=draft.fields[k][lang];input.dataset.field=k;input.dataset.lang=lang;input.setAttribute('aria-label',labels[k]+' '+lang);input.maxLength=2000;input.oninput=()=>{draft.fields[k][lang]=input.value;preview()};lab.append(input);row.append(lab)}a.append(row)}for(const k of Object.keys(linkLabels)){const lab=mk('label',linkLabels[k]);const input=mk('input');input.type='url';input.value=draft.links[k];input.required=true;input.oninput=()=>draft.links[k]=input.value;lab.append(input);b.append(lab)}preview()}
+function preview(){$('#preview').textContent=['日本語',draft.fields.name.ja,draft.fields.intro.ja,draft.fields.shopIntro.ja,'','English',draft.fields.name.en,draft.fields.intro.en,draft.fields.shopIntro.en].join('\n')}
+$('#save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(valid(draft)));msg('下書きを保存しました。まだ公開サイトには反映されていません。')}catch(e){msg('保存できません：'+e.message)}};$('#edit').onsubmit=e=>{e.preventDefault();try{const data=valid(draft);const code='window.MAO_PROFILE = '+JSON.stringify(data,null,2)+';\n';const url=URL.createObjectURL(new Blob([code],{type:'text/javascript;charset=utf-8'}));const a=mk('a');a.href=url;a.download='profile-data.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('profile-data.js を書き出しました。GitHubで同名ファイルを上書きし、Commitしてください。')}catch(e){msg(e.message)}};$('#reset').onclick=()=>{if(confirm('読み込み時のデータに戻しますか？')){draft=structuredClone(baseline);try{localStorage.removeItem(key)}catch{}render();msg('元の内容に戻しました。')}};$('#import-file').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>300000)throw Error('ファイルが大きすぎます。');let text=(await file.text()).trim().replace(/^window\.MAO_PROFILE\s*=\s*/,'').replace(/;\s*$/,'');draft=valid(JSON.parse(text));baseline=structuredClone(draft);render();msg('読み込みました。')}catch(err){msg('読み込めません：'+err.message)}};render()})();
+</script></body></html>
