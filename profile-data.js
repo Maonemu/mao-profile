@@ -17,8 +17,8 @@ window.MAO_PROFILE = {
       "en": "12-26"
     },
     "start": {
-      "ja": "2026年9月7日",
-      "en": "September 7, 2026"
+      "ja": "2025年9月7日",
+      "en": "September 7, 2025"
     },
     "avatars": {
       "ja": "ルルネ・キプフェル",
@@ -147,6 +147,14 @@ window.MAO_PROFILE = {
     "news3Body": {
       "ja": "",
       "en": ""
+    },
+    "dullStart": {
+      "ja": "2026年9月3日",
+      "en": "September 3, 2026"
+    },
+    "sunsetStart": {
+      "ja": "2026年10月6日",
+      "en": "October 6, 2026"
     }
   },
   "links": {
